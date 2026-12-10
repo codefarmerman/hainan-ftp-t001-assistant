@@ -1,0 +1,240 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-03",
+    "cutoff_date": "2026-12-03",
+    "note": "依据专项Prompt第五节10项效力校验规则记录当前核验状态；尚未通过原发官网直接下载PDF存档的条目，置信度如实标为基本确认并指明补救步骤。"
+  },
+  "cards": [
+    {
+      "source_id": "S-001",
+      "layer": "01_核心层",
+      "doc_no": "财关税〔2025〕12号",
+      "title": "关于海南自由贸易港货物进出“一线”、“二线”及在岛内流通税收政策的通知",
+      "effective_date": "2025-12-18",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "已核对（财政部/税务总局/公开库标题文号成文日2025-07-18一致）",
+        "2_effective_date": "正文第十四条载明自封关运作之日起施行，衔接琼府函〔2025〕278号定为2025-12-18",
+        "3_repeal_check": "未见废止",
+        "4_amendment_check": "未见修订或勘误",
+        "5_expiry_check": "无试行或到期期限",
+        "6_basis_change": "上位《增值税法》2026-01-01施行，不影响本通知效力，已标注依据衔接",
+        "7_attachments": "无独立表格附件；第十四条列明废止8份试点文件已全部核对全称",
+        "8_time_window": "2025-12-18至2025-12-31；2026-01-01起",
+        "9_source_nature": "已核对国家税务总局政策法规库线索；尚待下载原发站PDF原文存档以核对第五/六条条号顺序差异（见G-003）",
+        "10_hierarchy_consistency": "与158号、159号、40号文保持一致"
+      }
+    },
+    {
+      "source_id": "S-002",
+      "layer": "01_核心层",
+      "doc_no": "财关税〔2025〕13号",
+      "title": "关于海南自由贸易港进口征税商品目录的通知",
+      "effective_date": "2025-12-18",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "已核对（2025-07-18成文，2025-07-23公开）",
+        "2_effective_date": "2025-12-18（衔接琼府函〔2025〕278号）",
+        "3_repeal_check": "未见废止",
+        "4_amendment_check": "正文规定适时动态调整，截至2026-12-03未见整体修订公告",
+        "5_expiry_check": "无到期期限",
+        "6_basis_change": "无",
+        "7_attachments": "待补原件PDF（附件《进口征税商品清单》约2323个8位税则号列，表头含注1至注3，已登记缺口G-002）",
+        "8_time_window": "2025-12-18至2025-12-31；2026-01-01起",
+        "9_source_nature": "已核财政部关税司及税务总局来源摘要；须补下载附件原件PDF升级为已确认",
+        "10_hierarchy_consistency": "与12号文第一条（一）完全一致"
+      }
+    },
+    {
+      "source_id": "S-003",
+      "layer": "01_核心层",
+      "doc_no": "海关总署公告2025年第158号",
+      "title": "中华人民共和国海关对海南自由贸易港加工增值免关税货物税收征管暂行办法",
+      "effective_date": "2025-12-18",
+      "status": "现行有效",
+      "confidence": "已确认",
+      "checks": {
+        "1_identity_match": "双源一致（海关总署原发直链 + 香港工业贸易署PDF全文 + 主办方T001数据包核对）",
+        "2_effective_date": "2025-12-18（2025-07-23发布，自封关运作之日起施行）",
+        "3_repeal_check": "未见废止；同时废止洋浦保税港区加工增值暂行办法",
+        "4_amendment_check": "未见修改",
+        "5_expiry_check": "暂行办法，无明确终止日期",
+        "6_basis_change": "无",
+        "7_attachments": "正文即暂行办法全文（11条）",
+        "8_time_window": "2025-12-18至2025-12-31；2026-01-01起",
+        "9_source_nature": "已取得原发直链 http://www.customs.gov.cn/customs/302249/302266/302267/6638497/index.html 与香港工贸署PDF链接",
+        "10_hierarchy_consistency": "与12号文第三条、海口海关2025年6号公告及琼府办34号文一致"
+      }
+    },
+    {
+      "source_id": "S-004",
+      "layer": "01_核心层",
+      "doc_no": "海口海关公告〔2025〕6号",
+      "title": "海口海关关于实施《中华人民共和国海关对海南自由贸易港加工增值免关税货物税收征管暂行办法》有关要求的公告",
+      "effective_date": "2025-12-18",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "已确认精确文号为海口海关公告〔2025〕6号，发布日2025-09-22",
+        "2_effective_date": "2025-12-18",
+        "3_repeal_check": "未见废止；废止海口海关公告〔2021〕2号、〔2023〕6号",
+        "4_amendment_check": "未见修改",
+        "5_expiry_check": "无到期期限",
+        "6_basis_change": "援引未公开内部函件署税函〔2025〕81号（已登记G-001）",
+        "7_attachments": "报关单填制与代码细节待下载海口海关原发件复核",
+        "8_time_window": "2025-12-18至2025-12-31；2026-01-01起",
+        "9_source_nature": "海关总署/香港工贸署渠道核实，待存原发PDF",
+        "10_hierarchy_consistency": "与158号公告一致；未规定增值率舍入规则（已登记G-004）"
+      }
+    },
+    {
+      "source_id": "S-005",
+      "layer": "01_核心层",
+      "doc_no": "海关总署公告2025年第159号",
+      "title": "中华人民共和国海关对海南自由贸易港监管办法",
+      "effective_date": "2025-12-18",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "已核对（2025-07-23发布，收录国务院公报）",
+        "2_effective_date": "2025-12-18",
+        "3_repeal_check": "未见废止",
+        "4_amendment_check": "未见修改",
+        "5_expiry_check": "无到期期限",
+        "6_basis_change": "无",
+        "7_attachments": "核心第二、三条原文已摘录；其余章节全文待存原件PDF",
+        "8_time_window": "2025-12-18至2025-12-31；2026-01-01起",
+        "9_source_nature": "已查国务院公报/海关总署渠道摘要，待原件归档",
+        "10_hierarchy_consistency": "确立二线三类货物与非海关监管通道分流总纲，与T005题面完全吻合"
+      }
+    },
+    {
+      "source_id": "S-006",
+      "layer": "01_核心层",
+      "doc_no": "商务部公告2025年第43号",
+      "title": "海南自由贸易港禁止、限制进出口货物、物品清单",
+      "effective_date": "2025-12-18",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "已核对（2025-07-23发布）",
+        "2_effective_date": "2025-12-18",
+        "3_repeal_check": "未见废止",
+        "4_amendment_check": "未见修改",
+        "5_expiry_check": "无到期期限",
+        "6_basis_change": "无",
+        "7_attachments": "禁限与放宽贸易管理措施完整HS清单附件PDF待下载（见G-002）",
+        "8_time_window": "2025-12-18至2025-12-31；2026-01-01起",
+        "9_source_nature": "商务部官网渠道确认存在与核心口径，待存完整清单原件",
+        "10_hierarchy_consistency": "与159号公告放宽贸易管理措施二线监管衔接一致"
+      }
+    },
+    {
+      "source_id": "S-007",
+      "layer": "01_核心层",
+      "doc_no": "琼府函〔2025〕278号",
+      "title": "海南省人民政府关于海南自由贸易港正式启动全岛封关的通告",
+      "effective_date": "2025-12-18",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "已核对（2025-12-10发布）",
+        "2_effective_date": "2025-12-18",
+        "3_repeal_check": "未见废止",
+        "4_amendment_check": "无",
+        "5_expiry_check": "无",
+        "6_basis_change": "无",
+        "7_attachments": "无附件",
+        "8_time_window": "全岛封关生效日锚点",
+        "9_source_nature": "官方媒体及海南省政府来源确认，待补官网原页快照",
+        "10_hierarchy_consistency": "一致"
+      }
+    },
+    {
+      "source_id": "S-008",
+      "layer": "01_核心层",
+      "doc_no": "琼府〔2025〕40号",
+      "title": "海南自由贸易港“零关税”进口货物享惠主体认定管理办法（试行）",
+      "effective_date": "2025-12-18",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "已核对文号琼府〔2025〕40号，成文日2025-07-22",
+        "2_effective_date": "2025-12-18",
+        "3_repeal_check": "未见废止",
+        "4_amendment_check": "未见修改",
+        "5_expiry_check": "试行办法，暂未见废止或转正替代文本",
+        "6_basis_change": "依据12号文制定",
+        "7_attachments": "前8条原文已摘录，完整条文与名单查询页面待补存",
+        "8_time_window": "2025-12-18至2025-12-31；2026-01-01起",
+        "9_source_nature": "已交叉核验，待补海南省政府原发页",
+        "10_hierarchy_consistency": "与12号文第一条一致"
+      }
+    },
+    {
+      "source_id": "S-009",
+      "layer": "01_核心层",
+      "doc_no": "发改区域规〔2024〕227号",
+      "title": "海南自由贸易港鼓励类产业目录（2024年本）",
+      "effective_date": "2024-03-01",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "已核对国家发改委/财政部/税务总局2024-02-23联合印发",
+        "2_effective_date": "2024-03-01（同时废止2020年本）",
+        "3_repeal_check": "截至2026-12-03未见新版替代",
+        "4_amendment_check": "未见整体修改",
+        "5_expiry_check": "无固定终止日",
+        "6_basis_change": "引用全国性产业目录按最新修订版执行",
+        "7_attachments": "含海南地区性新增目录14大类176条，完整目录PDF待补存",
+        "8_time_window": "全时间窗",
+        "9_source_nature": "国家发改委官网来源确认，待补完整PDF",
+        "10_hierarchy_consistency": "一致"
+      }
+    },
+    {
+      "source_id": "S-010A",
+      "layer": "01_核心层",
+      "doc_no": "税委会公告〔2025〕第11号 / 海关总署公告〔2025〕第260号",
+      "title": "2026年关税调整方案及海关执行公告",
+      "effective_date": "2026-01-01",
+      "status": "现行有效",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "双源核对（财政部2025-12-26发布11号；海关总署2025-12-31发布260号）",
+        "2_effective_date": "2026-01-01",
+        "3_repeal_check": "未见废止",
+        "4_amendment_check": "需持续核查2026年内临时调整公告",
+        "5_expiry_check": "年度方案（2026年度适用）",
+        "6_basis_change": "无",
+        "7_attachments": "8972税目、935项暂定税率及非全税目10位拆分表待补完整PDF",
+        "8_time_window": "2026-01-01起（主数据窗口）",
+        "9_source_nature": "财政部/海关总署来源确认，待存附件原件",
+        "10_hierarchy_consistency": "一致"
+      }
+    },
+    {
+      "source_id": "S-024",
+      "layer": "03_识别层",
+      "doc_no": "财关税〔2026〕6号 / 海关总署公告2026年第18号",
+      "title": "关于海南自由贸易港岛内居民消费的进境商品“零关税”政策的通知及监管暂行办法",
+      "effective_date": "2026-02-06（待核与2026-02-04差异）",
+      "status": "现行有效（本项目隔离不适用）",
+      "confidence": "基本确认",
+      "checks": {
+        "1_identity_match": "文号核对一致",
+        "2_effective_date": "存在差异：部分来源为2026-02-06公布实施，原Prompt记为2026-02-04，已登记冲突G-006",
+        "3_repeal_check": "未见废止",
+        "4_amendment_check": "未见修改",
+        "5_expiry_check": "无",
+        "6_basis_change": "无",
+        "7_attachments": "正面清单仅作识别隔离，无需导入商业判税",
+        "8_time_window": "2026年2月起（仅自然人个人消费）",
+        "9_source_nature": "税务总局/海关总署来源确认",
+        "10_hierarchy_consistency": "与12号文商业货物零关税互不混淆"
+      }
+    }
+  ]
+}

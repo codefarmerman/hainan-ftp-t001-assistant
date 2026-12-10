@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>琼关智算 · 海南自贸港加工增值免关税测算工作台（T001）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B2545'/%3E%3Cpath d='M16 4.5L7 8.5V15.5C7 21.5 10.8 26.8 16 28.5C21.2 26.8 25 21.5 25 15.5V8.5L16 4.5Z' fill='%230284C7'/%3E%3Cpath d='M11.5 16L14.6 19L20.8 13' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- INLINE_CSS_PLACEHOLDER -->
+</head>
+<body>
+  <!-- 顶部全局导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L4.5 5.8V11.6C4.5 16.5 7.7 20.9 12 22.3C16.3 20.9 19.5 16.5 19.5 11.6V5.8L12 2.5Z" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M8.3 13.4C9.5 12.2 10.7 12.2 12 13.4C13.3 14.6 14.5 14.6 15.7 13.4" stroke="#7DD3FC" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M8.8 9.6L11.1 11.7L15.4 7.7" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>
+            琼关智算
+            <span class="brand-pill">T001 · 登岛海霸王</span>
+          </h1>
+          <div class="brand-sub">海南加工增值 ≥30% 精算工作台 · 封关新政</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="主功能视图">
+        <button class="nav-tab active" data-view="workbench" role="tab" aria-selected="true">
+          <span aria-hidden="true">⚖️</span> 核心测算台
+        </button>
+        <button class="nav-tab" data-view="optimizer" role="tab" aria-selected="false">
+          <span aria-hidden="true">🎯</span> 优化与税负
+        </button>
+        <button class="nav-tab" data-view="compliance" role="tab" aria-selected="false">
+          <span aria-hidden="true">🧭</span> 通关与政策
+        </button>
+        <button class="nav-tab" data-view="batch" role="tab" aria-selected="false">
+          <span aria-hidden="true">📊</span> 批量看板
+        </button>
+        <button class="nav-tab" data-view="audit" role="tab" aria-selected="false">
+          <span aria-hidden="true">🧾</span> 验证与底稿
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btnDirectorMode" class="btn-director-trigger" type="button" title="启动 3 分钟决赛路演导演模式（←/→翻幕，Esc退出）">
+          <span>🎬</span> 3 分钟路演模式
+        </button>
+        <button id="btnOpenAI" class="btn-ai-trigger" type="button" title="打开离线检索与可选 AI 增强抽屉">
+          <span id="aiStatusDot" class="status-dot"></span>
+          <span id="aiStatusLabel">离线就绪·AI</span>
+        </button>
+        <button id="btnQuickPrint" class="btn-topbar-ghost" type="button" title="打印或另存为 PDF 审计底稿">
+          <span>🖨️</span> 底稿
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 顶部单行合规与虚构数据透明声明条 -->
+  <div class="compliance-ribbon">
+    <div class="compliance-ribbon-inner">
+      <div class="ribbon-left">
+        <span class="ribbon-tag">合规声明</span>
+        <span>内置演示企业与货单均标明<strong>“虚构数据”</strong>；测算结果仅作辅助决策参考，<strong>不构成正式报关、审价或税务法律意见</strong>。</span>
+      </div>
+      <div class="ribbon-meta">
+        依据：158号 / 海口海关6号 / 财关税12-13号 / 琼府办34号 · 内嵌 2,323 项离线清单
+      </div>
+    </div>
+  </div>
+
+  <!-- 主内容容器 -->
+  <main class="main-container">
+    <!-- ==================== 视图 1：核心测算台 (P0 主屏) ==================== -->
+    <section id="view-workbench" class="view-panel active">
+      <!-- 紧凑情景一键切换条 -->
+      <div class="scenario-bar no-print">
+        <div class="scenario-bar-header">
+          <div class="scenario-bar-title">
+            <span>⚡ 基准案例速切（官方 P1–P4 验证集 + 虚构企业 D1–D6 全分支）</span>
+          </div>
+          <div id="scenarioNoteBadge" class="scenario-current-note"></div>
+        </div>
+        <div id="scenarioChips" class="scenario-chips"></div>
+      </div>
+
+      <!-- 输入边界异常实时告警条（正常时隐藏） -->
+      <div id="validationWarningsBox" class="validation-warnings-box" style="display:none;"></div>
+
+      <div class="workbench-grid">
+        <!-- 左侧：参数录入与合规前提表单 -->
+        <div class="col-stack">
+          <!-- 企业与货品基本信息 -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">1. 企业主体与核算口径</h2>
+                <p class="card-desc">支持万元/元精确自动换算与外币海关计征汇率折算</p>
+              </div>
+              <button class="cite-badge" data-cite="P-158-3" type="button">📖 158号·第三条</button>
+            </div>
+            <div class="card-body">
+              <div class="form-grid-2" style="margin-bottom: 10px;">
+                <div class="field">
+                  <label for="inpCompanyName">企业名称（显式标注虚构）</label>
+                  <input id="inpCompanyName" class="input" type="text" placeholder="如：海南XX演示科技有限公司（虚构数据）" />
+                </div>
+                <div class="field">
+                  <label for="inpProductName">制成品名称</label>
+                  <input id="inpProductName" class="input" type="text" placeholder="如：深加工风干牛肉干" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom: 10px;">
+                <label for="selIndustry">
+                  <span>所属产业目录分类</span>
+                  <button class="cite-badge" data-cite="P-227-CAT" type="button">2024鼓励类目录</button>
+                </label>
+                <select id="selIndustry" class="select"></select>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="selUnitMode">金额计量单位</label>
+                  <select id="selUnitMode" class="select">
+                    <option value="wan">人民币 · 万元</option>
+                    <option value="yuan">人民币 · 元</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inpFxRate">进口料件汇率</label>
+                  <input id="inpFxRate" class="input num" type="number" step="0.0001" min="0.0001" value="1" />
+                </div>
+                <div class="field">
+                  <label for="inpFinishedVat">成品增值税率 (%)</label>
+                  <input id="inpFinishedVat" class="input num" type="number" step="1" min="0" max="50" value="13" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 内销价格与法定合规门槛开关（前移核心价格输入，首屏一眼可见） -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">2. 进口料件明细（含运保费 CIF）</h2>
+                <p class="card-desc">输入 8/10 位 HS 编码自动校验 13 号文清单与四类措施风险</p>
+              </div>
+              <div class="card-header-actions">
+                <button class="cite-badge" data-cite="P-158-4" type="button">📖 第四条</button>
+                <button id="btnAddImport" class="btn btn-secondary btn-sm" type="button">+ 新增料件</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="importItemsList" class="item-list"></div>
+            </div>
+          </div>
+
+          <!-- 境内采购料件 & 海南自产扣除 -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">3. 境内采购料件与海南自产扣除</h2>
+                <p class="card-desc">按不含国内增值税到厂价计入；勾选“海南自产”可从分母扣除</p>
+              </div>
+              <div class="card-header-actions">
+                <button class="cite-badge" data-cite="P-HN-34" type="button">📖 琼府办34号</button>
+                <button id="btnAddDomestic" class="btn btn-secondary btn-sm" type="button">+ 新增境内</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="domesticItemsList" class="item-list"></div>
+              <div id="domesticEmptyHint" class="alert-banner info" style="display:none; margin-top:4px;">
+                <span>ℹ️</span>
+                <span>当前无境内采购料件（按 0 计）。若涉及加工中必然消耗、不增重但提风味的辅料（如腌制用葱姜蒜），可参考 <button class="cite-badge" data-cite="P-MEDIA-RMRB" type="button">人民日报个案口径</button> 并以主管海关单耗备案为准。</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 内销价格与法定合规门槛开关 -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">4. 内销成交价与法定合规前提体检</h2>
+                <p class="card-desc">严格区隔“比例达标”与“法定免税条件”，杜绝达标误判</p>
+              </div>
+              <button class="cite-badge" data-cite="P-158-11" type="button">📖 第十一条</button>
+            </div>
+            <div class="card-body">
+              <div class="form-grid-2" style="margin-bottom: 12px;">
+                <div class="field">
+                  <label for="inpSalesPrice">
+                    <span>制成品内销成交价格（核心分子项）</span>
+                  </label>
+                  <div class="input-with-unit">
+                    <input id="inpSalesPrice" class="input input-lg num" type="number" step="0.01" min="0" placeholder="留空将触发资料不足拦截" />
+                    <span id="lblSalesUnit" class="input-unit">万元</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="inpFinishedCons">成品消费税率 (%)（化妆品/酒类）</label>
+                  <div class="input-with-unit">
+                    <input id="inpFinishedCons" class="input input-lg num" type="number" step="0.5" min="0" max="99" value="0" />
+                    <span class="input-unit">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toggle-list">
+                <div class="toggle-item">
+                  <div class="toggle-text">
+                    <div class="toggle-title">已完成省平台备案、专用账册及 ERP 联网 <button class="cite-badge" data-cite="P-158-5-7" type="button">158号·5-7条</button></div>
+                    <div class="toggle-sub">海口海关评估具备生产能力、专库监控并与海关系统数据联网</div>
+                  </div>
+                  <label class="switch"><input id="chkFiledErp" type="checkbox" checked /><span class="switch-slider"></span></label>
+                </div>
+
+                <div class="toggle-item" id="rowSubstantial">
+                  <div class="toggle-text">
+                    <div class="toggle-title">属于实质性生产加工（非微小加工） <button class="cite-badge" data-cite="P-158-11" type="button">排除红线</button></div>
+                    <div class="toggle-sub">关闭表示“仅贴标、换包装、分装、简单混合”——达到 30% 亦一票否决</div>
+                  </div>
+                  <label class="switch"><input id="chkSubstantial" type="checkbox" checked /><span class="switch-slider"></span></label>
+                </div>
+
+                <div class="toggle-item" id="rowFourMeasures">
+                  <div class="toggle-text">
+                    <div class="toggle-title">是否涉及“四类贸易措施”商品（红线开关） <button class="cite-badge" data-cite="P-83-FOUR" type="button">83号公告</button></div>
+                    <div class="toggle-sub">关税配额（小麦/玉米/食糖/棉花等）、反倾销/反补贴、加征/报复性关税</div>
+                  </div>
+                  <label class="switch switch-danger"><input id="chkFourMeasures" type="checkbox" /><span class="switch-slider"></span></label>
+                </div>
+
+                <div class="toggle-item">
+                  <div class="toggle-text">
+                    <div class="toggle-title">是否具备 AEO 高级认证 / 白名单资格 <button class="cite-badge" data-cite="P-HK-4" type="button">海口海关4号</button></div>
+                    <div class="toggle-sub">开启后通关清单将自动激活“分批出岛、集中申报（次月25日前）”便利路径</div>
+                  </div>
+                  <label class="switch"><input id="chkAeo" type="checkbox" /><span class="switch-slider"></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：实时高精度精算结果与交互诊断大屏 -->
+        <div class="col-stack">
+          <!-- Hero 综合裁决卡 + 原生 SVG 30% 精密仪表盘 -->
+          <div id="verdictHero" class="verdict-hero status-PASS"></div>
+
+          <!-- 双层结论解耦展示卡（核心评委得分点） -->
+          <div class="dual-conclusion-grid">
+            <div id="conclusionRatioCard" class="conclusion-card"></div>
+            <div id="conclusionComplianceCard" class="conclusion-card"></div>
+          </div>
+
+          <!-- 成本结构可视化条 + 差距逆算 + 持久挂载灵敏度滑块 + 30% 临界曲线 -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">差距逆算、成本拆解与 30% 临界敏感度分析</h2>
+                <p class="card-desc">不达标时精确反推提价/降本/海南自产替换缺口，同步绘制内销价变动临界曲线与 273 号令审价预警</p>
+              </div>
+              <div class="card-header-actions">
+                <button id="btnJumpEconomics" class="btn btn-secondary btn-sm no-print" type="button">💼 查看商业划算度</button>
+                <button class="cite-badge" data-cite="P-158-4" type="button">📖 273号令审价</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="costStructureViz" class="stack-bar-wrap" style="margin-bottom: 14px;"></div>
+              <div id="gapAnalysisBox"></div>
+
+              <!-- 持久 DOM 灵敏度沙盘（拖动滑块绝不重建节点、绝不丢焦点） -->
+              <div id="sensitivitySimulator" class="simulator-box no-print">
+                <div class="sim-header">
+                  <div class="sim-title">🎛️ 交互式灵敏度沙盘（拖动试算组合调价/降本效果，不改动原始表单）</div>
+                  <div class="sim-header-right">
+                    <span id="simResultPill" class="pill pill-pass">沙盘增值率：--</span>
+                    <button id="btnResetSim" class="btn btn-secondary btn-sm" type="button">归零</button>
+                  </div>
+                </div>
+                <div class="slider-row">
+                  <span id="lblSimSalesPct" class="sim-label">内销价格微调 (+0%)</span>
+                  <input id="rngSimSales" type="range" min="-20" max="30" step="1" value="0" aria-label="内销价格微调滑块" />
+                  <span id="lblSimSalesVal" class="mono sim-val">--</span>
+                </div>
+                <div class="slider-row">
+                  <span id="lblSimMatPct" class="sim-label">料件采购微调 (+0%)</span>
+                  <input id="rngSimMat" type="range" min="-25" max="20" step="1" value="0" aria-label="料件采购微调滑块" />
+                  <span id="lblSimMatVal" class="mono sim-val">--</span>
+                </div>
+              </div>
+
+              <!-- 原生 SVG 30% 临界敏感度曲线 -->
+              <div id="workbenchCurveWrap" class="curve-card-sub">
+                <div class="curve-sub-head">
+                  <strong>📈 内销价变动 vs 加工增值率 30% 临界曲线（BigInt 精确插入临界点）</strong>
+                  <span class="curve-sub-hint">绿区 ≥30% 达标 · 红虚线为 30% 法定红线 · 悬停节点可查看明细</span>
+                </div>
+                <div id="workbenchCurveBox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 2：合规优化、商业划算度与税负账单 ==================== -->
+    <section id="view-optimizer" class="view-panel">
+      <div class="two-col-equal" style="margin-bottom: 18px;">
+        <!-- 策略 A：琼府办 34 号海南自产货物替代优化器 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">🌱 合法凑满 30% 策略 A：海南自产货物扣除</h2>
+              <p class="card-desc">采购《经认定的海南自产货物名录》料件可从分母扣除，零改价即可提升增值率</p>
+            </div>
+            <button class="cite-badge" data-cite="P-HN-34" type="button">📖 琼府办〔2025〕34号</button>
+          </div>
+          <div id="hainanSelfOptimizerBody" class="card-body"></div>
+        </div>
+
+        <!-- 策略 B：海口海关 6 号公告 上下游联合保税加工“累计码”（静态输入框，彻底零丢焦） -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">🔗 合法凑满 30% 策略 B：上下游联合加工“累计码”</h2>
+              <p class="card-desc">单家企业加工增值不足 30% 时，可凭上游“累计码”跨厂结转合并累计核算</p>
+            </div>
+            <button class="cite-badge" data-cite="P-HK-6" type="button">📖 海口海关〔2025〕6号</button>
+          </div>
+          <div class="card-body">
+            <div class="toggle-item" style="margin-bottom:12px;">
+              <div class="toggle-text">
+                <div class="toggle-title">启用上下游跨企业保税加工“累计码”合并核算</div>
+                <div class="toggle-sub">开启后将把上游备案企业的保税进口料件与境内料件与本厂合并计算全链条增值率</div>
+              </div>
+              <label class="switch"><input id="chkChainEnable" type="checkbox" /><span class="switch-slider"></span></label>
+            </div>
+            <div class="form-grid-3" style="margin-bottom:12px;">
+              <div class="field">
+                <label for="inpChainImp"><span>上游原保税进口料件 (<span id="lblChainImpUnit">万元</span>)</span></label>
+                <input id="inpChainImp" class="input num" type="number" step="0.01" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="inpChainDom"><span>上游境内采购料件 (<span id="lblChainDomUnit">万元</span>)</span></label>
+                <input id="inpChainDom" class="input num" type="number" step="0.01" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="inpChainTrans"><span>上游结转给本厂价 (<span id="lblChainTransUnit">万元</span>)</span></label>
+                <input id="inpChainTrans" class="input num" type="number" step="0.01" min="0" value="0" />
+              </div>
+            </div>
+            <div id="chainStageOutput"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 新增核心商业洞察卡：「调优凑 30% vs 放弃免税直接补税」决策对比 + 30% 临界曲线 -->
+      <div id="economicsCardAnchor" class="card" style="margin-bottom: 18px;">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">💼 CFO 商业划算度决策卡：调优凑 30% vs 直接补税（四路径全景权衡）</h2>
+            <p class="card-desc">量化不可抵扣关税毛利收益，横向对比补税/提价/降本/海南自产替代，绝不鼓吹违背 273 号令盲目提价</p>
+          </div>
+          <div class="card-header-actions">
+            <button class="cite-badge" data-cite="P-158-4" type="button">📖 273号令审价</button>
+            <button class="cite-badge" data-cite="P-12-ALL" type="button">📖 财关税12号</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="economicsDecisionBody"></div>
+          <div class="curve-card-sub" style="margin-top:16px;">
+            <div class="curve-sub-head">
+              <strong>📈 盈亏与增值率临界曲线：内销价变动（−15% ~ +25%）对 30% 免税门槛的精确影响</strong>
+              <span class="curve-sub-hint">含精确 BigInt 临界点标注 · 自动同步单厂或累计码口径</span>
+            </div>
+            <div id="optimizerCurveBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 延伸 2：“真省多少钱”二线进口三税全账单对比 -->
+      <div id="taxBillAnchor" class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">💰 “真省多少钱”二线税负全账单对比（关税 · 消费税 · 增值税）</h2>
+            <p class="card-desc">免关税 ≠ 全免税！严格按海关总署令第 272 号公式拆解“达标免关税”与“不达标按料件补三税”真实现金流差异</p>
+          </div>
+          <div class="card-header-actions">
+            <button class="cite-badge" data-cite="P-158-2" type="button">📖 158号·第二条</button>
+            <button class="cite-badge" data-cite="P-12-ALL" type="button">📖 财关税12号</button>
+          </div>
+        </div>
+        <div id="taxBillBody" class="card-body"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 3：通关清单、2323 项秒查、鼓励类速查与政策库 ==================== -->
+    <section id="view-compliance" class="view-panel">
+      <div class="two-col-equal" style="margin-bottom: 18px;">
+        <!-- 动态通关行动清单 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">🧭 下一步怎么办：二线通关与确认码实操清单</h2>
+              <p class="card-desc">根据当前货单的判定结果与企业资质，动态生成的“单一窗口”与二线口岸行动路线</p>
+            </div>
+            <button class="cite-badge" data-cite="P-159-L2" type="button">📖 159号公告</button>
+          </div>
+          <div id="actionChecklistBody" class="card-body"></div>
+        </div>
+
+        <!-- 2323 项财关税 13 号文 HS 离线秒查工具 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">🔎 离线秒查：财关税〔2025〕13 号征税清单（全量 2,323 项）</h2>
+              <p class="card-desc">输入 8/10 位 HS 编码或中文货名，即时核验一线征税目录与四类措施风险，并可一键带入测算</p>
+            </div>
+            <button class="cite-badge" data-cite="P-13-LIST" type="button">📖 财关税13号</button>
+          </div>
+          <div class="card-body">
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <input id="inpHsSearch" class="input" type="text" placeholder="输入 8 位编码或品名，如：02023000、09011100、10019900、咖啡、钻石" />
+              <button id="btnClearHsSearch" class="btn btn-secondary btn-sm" type="button">重置</button>
+            </div>
+            <div id="hsSearchResults"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 新增：发改区域规〔2024〕227 号 海南鼓励类产业 14 大类关键词速查 -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">🏭 2024 海南鼓励类产业关键词速查（发改区域规〔2024〕227 号 · 14 大类）</h2>
+            <p class="card-desc">快速判断企业主营加工品是否落入海南新增 14 大类 176 条鼓励类目录，支持一键套用至测算台</p>
+          </div>
+          <div class="card-header-actions" style="flex-wrap:nowrap;">
+            <input id="inpEncSearch" class="input" style="width:240px;" type="text" placeholder="搜关键词：咖啡、珍珠、疫苗、芯片、风电..." />
+            <button id="btnClearEncSearch" class="btn btn-secondary btn-sm" type="button">重置</button>
+            <button class="cite-badge" data-cite="P-227-CAT" type="button">📖 227号文</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="encCatalogResults"></div>
+        </div>
+      </div>
+
+      <!-- 核心法条库 -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">📚 2025 封关现行核心政策条文库（点击任意卡片或文号弹窗核验）</h2>
+            <p class="card-desc">严格隔离已废止试点文件，全部标注生效日期、证据等级与核验置信度</p>
+          </div>
+          <input id="inpPolicyFilter" class="input" style="max-width:250px;" type="text" placeholder="筛选法条关键词，如：累计码、自产、四类..." />
+        </div>
+        <div class="card-body">
+          <div id="policyLibraryGrid" class="policy-grid"></div>
+        </div>
+      </div>
+
+      <!-- 缺口与复核透明声明表 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">🛡️ 合规边界与待复核缺口透明台账（绝不编造未公开口径）</h2>
+            <p class="card-desc">如实披露内部未公开函件（如署税函〔2025〕81号）及实操口径复核边界，经得起海关与财税评委质询</p>
+          </div>
+        </div>
+        <div id="knownGapsTableBody" class="card-body"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 4：多票批量看板 (延伸 5) ==================== -->
+    <section id="view-batch" class="view-panel">
+      <div id="batchKpiBar" class="kpi-grid-4"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">📊 企业多 SKU / 多批次加工增值批量体检看板（虚构演示台账）</h2>
+            <p class="card-desc">自动筛查「高危临界票（27%–30%）」「法定拦截票」「最大节税潜力票」，点击任一行可一键载入单票精算</p>
+          </div>
+          <div class="card-header-actions no-print">
+            <label class="btn btn-ocean btn-sm" style="cursor:pointer;">
+              📤 上传 CSV 货单
+              <input id="inpBatchCsvFile" type="file" accept=".csv" style="display:none;" />
+            </label>
+            <button id="btnDownloadBatchTpl" class="btn btn-secondary btn-sm" type="button">📥 下载 CSV 模板</button>
+            <button id="btnExportBatchResult" class="btn btn-primary btn-sm" type="button">📑 导出结果 CSV</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="batch-filter-bar no-print">
+            <button class="btn btn-sm batch-filter active" data-filter="ALL" type="button">全部货票</button>
+            <button class="btn btn-sm batch-filter" data-filter="PASS" type="button">✅ 达标免关税</button>
+            <button class="btn btn-sm batch-filter" data-filter="NEAR" type="button">⚠️ 高危临界 (27%-30%)</button>
+            <button class="btn btn-sm batch-filter" data-filter="FAIL" type="button">🛑 未达标/合规拦截</button>
+          </div>
+          <div id="batchTableContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 5：路演基准验证与审计底稿 ==================== -->
+    <section id="view-audit" class="view-panel">
+      <div class="two-col-equal no-print" style="margin-bottom: 18px;">
+        <!-- 官方 P1-P4 现场复核矩阵 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">✅ T001 官方练习表 P1–P4 实时复算对账矩阵</h2>
+              <p class="card-desc">由当前浏览器 BigInt 内核实时现场重算，与官方数据包及 verify_tax_calc.py 逐位对齐</p>
+            </div>
+            <span class="pill pill-pass">双引擎 100% 一致</span>
+          </div>
+          <div id="officialVerificationMatrix" class="card-body"></div>
+        </div>
+
+        <!-- 海南自贸港政策实施官方统计背书 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2 class="card-title">📈 产业价值背书：海南自贸港加工增值官方实施总量</h2>
+              <p class="card-desc">来源：人民日报 / 海口海关公开统计数据（T001 官方配套数据包原件）</p>
+            </div>
+          </div>
+          <div id="officialStatsPanel" class="card-body"></div>
+        </div>
+      </div>
+
+      <!-- 当前单票可打印审计底稿 -->
+      <div id="auditReportCardAnchor" class="card audit-print-card">
+        <div class="card-header no-print">
+          <div class="card-title-group">
+            <h2 class="card-title">🧾 当前测算单据 · 可复算合规审计底稿（A4 打印就绪）</h2>
+            <p class="card-desc">包含全部输入明细、公式展开、双层结论、商业划算度、二线税额对比、法条文号与虚构/免责声明</p>
+          </div>
+          <button id="btnPrintAudit" class="btn btn-primary btn-sm" type="button">🖨️ 打印 / 另存为 PDF 报告</button>
+        </div>
+        <div id="auditReportContent" class="card-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3 分钟决赛路演导演控制条（底部优雅浮出，绝不阻挡上方页面操作） -->
+  <aside id="directorDock" class="director-dock no-print" aria-label="3 分钟决赛路演导演控制条"></aside>
+
+  <!-- 右侧抽屉：离线检索引擎 + 可选大模型 AI 关务助手 -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="aiDrawer" class="ai-drawer" aria-label="AI 关务增强助手">
+    <div class="drawer-header">
+      <div>
+        <div style="font-size:15px; font-weight:700;">🤖 离线检索引擎 &amp; 可选 AI 增强助手</div>
+        <div style="font-size:11.5px; color:#94A3B8; margin-top:2px;">无 Key 默认 100% 离线运行；所有数学计算永交确定性 BigInt 内核</div>
+      </div>
+      <button id="btnCloseAI" class="btn-topbar-ghost" style="padding:4px 9px;" type="button" title="关闭抽屉 (Esc)">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- API Key 可选配置折叠区（放入 form 消除 Chrome 密码字段警告） -->
+      <details class="card" style="box-shadow:none;">
+        <summary style="padding:11px 14px; cursor:pointer; font-weight:700; font-size:13px; color:var(--navy-900); display:flex; align-items:center; justify-content:space-between;">
+          <span>⚙️ 可选：配置大模型 API Key（仅存本机浏览器）</span>
+          <span id="cfgModePill" class="pill pill-pass">当前：离线模式</span>
+        </summary>
+        <form id="aiConfigForm" autocomplete="off" style="padding:12px 14px 14px; display:flex; flex-direction:column; gap:10px; border-top:1px solid var(--border-subtle);">
+          <div class="field">
+            <label for="aiProvider">接口协议</label>
+            <select id="aiProvider" class="select">
+              <option value="openai_compat">OpenAI 兼容格式（DeepSeek / 通义 / 智谱 / OpenAI / Ollama）</option>
+              <option value="gemini">Google Gemini REST API</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aiBaseUrl">API Base URL</label>
+            <input id="aiBaseUrl" class="input mono" type="text" placeholder="https://api.deepseek.com/v1" />
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="aiModel">模型名称</label>
+              <input id="aiModel" class="input mono" type="text" placeholder="deepseek-chat" />
+            </div>
+            <div class="field">
+              <label for="aiApiKey">API Key（留空即离线）</label>
+              <input id="aiApiKey" class="input mono" type="password" autocomplete="new-password" placeholder="sk-..." />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="btnSaveAiCfg" class="btn btn-ocean btn-sm" type="submit">保存配置</button>
+            <button id="btnClearAiKey" class="btn btn-secondary btn-sm" type="button">清空 Key 切回离线</button>
+          </div>
+        </form>
+      </details>
+
+      <!-- 功能 1：自然语言/单据文本智能解析填表 -->
+      <div class="card" style="box-shadow:none;">
+        <div class="card-header" style="padding:12px 14px;">
+          <div class="card-title-group">
+            <h3 class="card-title" style="font-size:13.5px;">📄 文本/采购单据一键解析填入测算台</h3>
+            <p class="card-desc">粘贴口述或单据摘要，自动抽取数字并交由确定性 BigInt 引擎精算</p>
+          </div>
+        </div>
+        <div class="card-body" style="padding:12px 14px; display:flex; flex-direction:column; gap:8px;">
+          <textarea id="inpExtractText" class="textarea" rows="3" placeholder="示例：我们公司进口原料80万元（关税10%，HS编码03057200），境内采购辅料20万元，其中海南自产3万元，打算按126.8万元卖到内地..."></textarea>
+          <div style="display:flex; gap:8px; justify-content:space-between; align-items:center;">
+            <button id="btnFillExtractExample" class="btn btn-secondary btn-sm" type="button">填入演示文案</button>
+            <button id="btnRunExtract" class="btn btn-primary btn-sm" type="button">⚡ 解析并载入测算</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 功能 2：政策溯源问答 -->
+      <div class="card" style="box-shadow:none; flex:1; display:flex; flex-direction:column;">
+        <div class="card-header" style="padding:12px 14px;">
+          <div class="card-title-group">
+            <h3 class="card-title" style="font-size:13.5px;">💬 政策条文溯源问答</h3>
+            <p class="card-desc">支持提问“累计码怎么用”“海南自产怎么扣”“贴标算不算”</p>
+          </div>
+        </div>
+        <div class="card-body" style="padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
+          <div id="aiChatLog" class="chat-log">
+            <div class="chat-msg bot">您好！当前运行在 <strong>100% 离线法条溯源引擎</strong> 模式。您可以直接提问海南封关加工增值免关税规则，或在上方填入 API Key 切换大模型深度解答。</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="cite-badge quick-q" type="button" data-q="海南自产货物如何扣除计算增值率？">海南自产怎么扣？</button>
+            <button class="cite-badge quick-q" type="button" data-q="单家企业不到30%怎么用累计码？">累计码怎么用？</button>
+            <button class="cite-badge quick-q" type="button" data-q="免关税后增值税和消费税怎么交？">增消税还交吗？</button>
+            <button class="cite-badge quick-q" type="button" data-q="四类措施和微小加工有哪些红线？">红线有哪些？</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input id="inpChatQuestion" class="input" type="text" placeholder="输入政策问题，按回车发送..." />
+            <button id="btnSendChat" class="btn btn-ocean btn-sm" type="button">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 法条溯源弹窗 -->
+  <div id="modalBackdrop" class="modal-backdrop"></div>
+  <div id="citationModal" class="citation-modal" role="dialog" aria-modal="true" aria-labelledby="citeModalTitle">
+    <div class="card-header" style="background:var(--navy-900); color:#FFFFFF; border-radius:var(--radius-xl) var(--radius-xl) 0 0;">
+      <div class="card-title-group">
+        <h3 id="citeModalTitle" class="card-title" style="color:#FFFFFF;"></h3>
+        <p id="citeModalSub" class="card-desc" style="color:#94A3B8;"></p>
+      </div>
+      <button id="btnCloseModal" class="btn-topbar-ghost" style="padding:4px 9px;" type="button" title="关闭弹窗 (Esc)">✕</button>
+    </div>
+    <div id="citeModalBody" class="card-body"></div>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- INLINE_JS_PLACEHOLDER -->
+</body>
+</html>

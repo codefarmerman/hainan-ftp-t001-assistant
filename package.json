@@ -1,0 +1,12 @@
+{
+  "name": "hainan-t001-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "琼关智算：海南自贸港加工增值免关税测算工作台（T001，单文件离线 HTML）",
+  "scripts": {
+    "kb": "python3 scripts/extract_kb.py",
+    "test": "node tests/test_engine.js",
+    "build": "python3 scripts/build_singlefile.py",
+    "all": "python3 scripts/extract_kb.py && node tests/test_engine.js && python3 scripts/build_singlefile.py"
+  }
+}
